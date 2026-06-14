@@ -1,0 +1,7 @@
+@import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;700;900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Amiri", "Playfair Display", serif;
+  --font-sans: "Cairo", system-ui, sans-serif;
+}

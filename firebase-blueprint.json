@@ -1,0 +1,106 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A store bedding, mattress, or accessory product",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the product"
+        },
+        "name": {
+          "type": "string",
+          "description": "Arabic title of the product"
+        },
+        "nameEn": {
+          "type": "string",
+          "description": "English title of the product"
+        },
+        "category": {
+          "type": "string",
+          "description": "Arabic category select"
+        },
+        "categoryEn": {
+          "type": "string",
+          "description": "English category description"
+        },
+        "description": {
+          "type": "string",
+          "description": "Arabic detailed text"
+        },
+        "descriptionEn": {
+          "type": "string",
+          "description": "English detailed text"
+        },
+        "price": {
+          "type": "number",
+          "description": "Base price"
+        },
+        "features": {
+          "type": "array",
+          "description": "List of core features"
+        },
+        "dimensions": {
+          "type": "string",
+          "description": "Inches or measurements"
+        },
+        "customizable": {
+          "type": "boolean",
+          "description": "Whether custom size is supported"
+        },
+        "image": {
+          "type": "string",
+          "description": "URL or base64 data"
+        },
+        "iconName": {
+          "type": "string",
+          "description": "Bed, Layers, Sparkles etc"
+        }
+      },
+      "required": ["id", "name", "price"]
+    },
+    "ShowroomImage": {
+      "title": "ShowroomImage",
+      "description": "Showroom gallery slide image metadata",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "image": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "descAr": { "type": "string" },
+        "descEn": { "type": "string" }
+      },
+      "required": ["id", "image", "titleAr"]
+    },
+    "BoutiqueImage": {
+      "title": "BoutiqueImage",
+      "description": "Boutique collection gallery item metadata",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "image": { "type": "string" },
+        "titleAr": { "type": "string" },
+        "titleEn": { "type": "string" },
+        "descAr": { "type": "string" },
+        "descEn": { "type": "string" }
+      },
+      "required": ["id", "image", "titleAr"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Permanent store products and mattresses"
+    },
+    "/showroom/{imageId}": {
+      "schema": "ShowroomImage",
+      "description": "Store showroom layout carousel slides"
+    },
+    "/boutique/{imageId}": {
+      "schema": "BoutiqueImage",
+      "description": "Boutique collection display items"
+    }
+  }
+}
